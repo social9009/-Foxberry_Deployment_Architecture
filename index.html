@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>✨ Production Stack: GoDaddy → Nginx → Docker | Animated Flow</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <title>✨ Advanced Production Stack: GoDaddy → Nginx → Docker | Deep Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -42,7 +42,6 @@
       padding: 2rem 1.5rem;
     }
 
-    /* animated gradient heading */
     h1 {
       font-size: 2.2rem;
       font-weight: 700;
@@ -66,10 +65,8 @@
       padding-left: 1rem;
       margin-top: 0.5rem;
       font-weight: 400;
-      backdrop-filter: blur(2px);
     }
 
-    /* Tabs - futuristic */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -91,8 +88,9 @@
       border-radius: 40px;
       cursor: pointer;
       transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-      letter-spacing: 0.3px;
       border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
     }
 
     .tab:hover {
@@ -100,7 +98,6 @@
       color: white;
       border-color: var(--glow-blue);
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(59,130,246,0.2);
     }
 
     .tab.active {
@@ -110,7 +107,6 @@
       box-shadow: 0 0 12px rgba(59,130,246,0.3);
     }
 
-    /* section transition */
     .section {
       display: none;
       opacity: 0;
@@ -128,15 +124,14 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ANIMATED FLOW CHART (core) */
+    /* Animated flow chart */
     .arch {
       background: rgba(8, 12, 24, 0.7);
       backdrop-filter: blur(8px);
       border-radius: 2rem;
       padding: 2rem 1rem;
       border: 1px solid rgba(59,130,246,0.3);
-      box-shadow: 0 20px 35px -15px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
-      transition: all 0.3s;
+      box-shadow: 0 20px 35px -15px rgba(0,0,0,0.5);
     }
 
     .flow-row {
@@ -156,25 +151,8 @@
       min-width: 120px;
       border: 1px solid #293349;
       transition: all 0.25s ease-out;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-      backdrop-filter: blur(4px);
       position: relative;
       overflow: hidden;
-    }
-
-    .flow-box::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(59,130,246,0.2), transparent);
-      transition: left 0.5s;
-    }
-
-    .flow-box:hover::after {
-      left: 100%;
     }
 
     .flow-box:hover {
@@ -183,39 +161,20 @@
       box-shadow: 0 12px 22px -10px rgba(59,130,246,0.5);
     }
 
-    .flow-box .label {
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.03em;
-    }
+    .flow-box .label { font-weight: 700; font-size: 0.8rem; }
+    .flow-box .sub { font-size: 0.7rem; font-family: 'JetBrains Mono', monospace; opacity: 0.8; }
 
-    .flow-box .sub {
-      font-size: 0.7rem;
-      font-family: 'JetBrains Mono', monospace;
-      opacity: 0.8;
-    }
-
-    /* animated arrows */
     .arrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       font-size: 1.8rem;
-      font-weight: 300;
-      margin: 0 0.2rem;
-      position: relative;
-      color: #4b556b;
-      transition: all 0.2s;
       animation: gentlePulse 1.8s infinite;
+      color: #4b556b;
     }
 
     @keyframes gentlePulse {
-      0% { opacity: 0.6; transform: translateX(0px); text-shadow: 0 0 0px rgba(59,130,246,0);}
-      50% { opacity: 1; transform: translateX(2px); text-shadow: 0 0 6px rgba(6,182,212,0.5); color: #60a5fa;}
-      100% { opacity: 0.6; transform: translateX(0px); text-shadow: 0 0 0px transparent;}
+      0%, 100% { opacity: 0.6; transform: translateX(0px);}
+      50% { opacity: 1; transform: translateX(2px); color: #60a5fa;}
     }
 
-    /* animated flow vertical down */
     .vertical-flow {
       text-align: center;
       margin: 0.2rem 0;
@@ -229,10 +188,9 @@
       50% { transform: translateY(6px); opacity: 1; text-shadow: 0 0 6px cyan; }
     }
 
-    /* cards info */
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 1.2rem;
       margin: 1.5rem 0;
     }
@@ -249,11 +207,9 @@
     .info-card:hover {
       border-color: #3b82f6;
       transform: translateY(-4px);
-      box-shadow: 0 18px 30px -12px rgba(0,0,0,0.4);
       background: rgba(30, 41, 70, 0.7);
     }
 
-    /* Code blocks & hover effects */
     .code-block {
       background: #03060e;
       border-radius: 1rem;
@@ -270,61 +226,96 @@
     pre {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
+      padding: 1rem;
+      overflow-x: auto;
     }
 
-    /* step hover */
     .step {
       transition: all 0.2s;
       padding: 0.6rem;
       border-radius: 1rem;
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
     }
+
     .step:hover {
       background: rgba(59,130,246,0.08);
       transform: translateX(6px);
     }
 
-    /* table elegance */
+    .step-num {
+      width: 28px;
+      height: 28px;
+      background: rgba(59,130,246,0.2);
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
     table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      background: rgba(0,0,0,0.3);
       border-radius: 1rem;
       overflow: hidden;
     }
+
+    th, td {
+      padding: 0.75rem;
+      border: 1px solid #253049;
+      text-align: left;
+    }
+
     tr:hover td {
       background: rgba(59,130,246,0.1);
-      transition: 0.1s;
     }
 
-    /* badges animated */
-    .badge {
-      transition: 0.1s;
-    }
-    .badge:hover {
-      transform: scale(1.03);
-      filter: brightness(1.1);
-    }
-
-    /* output neon */
     .output {
-      border-left: 4px solid var(--glow-emerald);
-      transition: 0.2s;
-    }
-    .output:hover {
-      border-left-width: 6px;
       background: #07111e;
+      border-left: 4px solid var(--glow-emerald);
+      padding: 1rem;
+      border-radius: 1rem;
+      font-family: monospace;
+      margin: 1rem 0;
     }
 
-    button, .tab {
-      transition: all 0.2s;
+    .alert {
+      padding: 1rem;
+      border-radius: 1rem;
+      margin: 1rem 0;
+      background: rgba(0,0,0,0.4);
+      border-left: 4px solid;
     }
-    ::selection {
-      background: #3b82f6;
-      color: white;
+
+    .alert.info { border-left-color: #3b82f6; }
+    .alert.warning { border-left-color: #f59e0b; }
+    .alert.success { border-left-color: #10b981; }
+
+    h2 {
+      background: linear-gradient(95deg, #e2e8f0, #94a3f8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      margin-bottom: 1rem;
+      border-bottom: 1px dashed #3b82f6;
+      padding-bottom: 0.3rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px);}
+      to { opacity: 1; transform: translateY(0);}
     }
   </style>
 </head>
 <body>
 <div class="container">
   <h1>⚡ Production Architecture · GoDaddy → Nginx → Docker</h1>
-  <p class="subtitle">Animated traffic flow · SSL termination · reverse proxy · containerized backend</p>
+  <p class="subtitle">Deep-dive into enterprise-grade traffic flow, SSL termination, reverse proxy, container orchestration & security hardening</p>
 
   <div class="tabs">
     <button class="tab active" onclick="show('overview')">🌊 Overview</button>
@@ -338,130 +329,178 @@
     <button class="tab" onclick="show('troubleshoot')">🛡️ Troubleshoot</button>
   </div>
 
-  <!-- OVERVIEW with animated flow chart -->
+  <!-- OVERVIEW enriched -->
   <div id="overview" class="section active">
-    <h2>🌊 Animated Request Flow · Live Architecture</h2>
+    <h2>🌊 Live Request Flow & Component Responsibilities</h2>
     <div class="arch">
-      <div style="text-align:center; font-size:0.7rem; letter-spacing:2px; margin-bottom:1rem; color:#6b7280;">✨ DATA CURRENT ✨</div>
       <div class="flow-row">
-        <div class="flow-box"><div class="label">🌍 User Browser</div><div class="sub">HTTPS / TLS 1.3</div></div>
+        <div class="flow-box"><div class="label">🌍 User Browser</div><div class="sub">TLS 1.3 / HTTP/2</div></div>
         <div class="arrow">➡️</div>
-        <div class="flow-box"><div class="label">📡 GoDaddy DNS</div><div class="sub">A → public IP</div></div>
+        <div class="flow-box"><div class="label">📡 GoDaddy DNS</div><div class="sub">A/AAAA records</div></div>
         <div class="arrow">➡️</div>
-        <div class="flow-box"><div class="label">🖥️ Server Edge</div><div class="sub">Port 443 / 80</div></div>
+        <div class="flow-box"><div class="label">🖥️ Server Edge</div><div class="sub">Firewall:80/443</div></div>
       </div>
-      <div class="vertical-flow">▼ ANIMATED TRAFFIC ▼</div>
+      <div class="vertical-flow">▼ TLS HANDSHAKE & SSL TERMINATION ▼</div>
       <div class="flow-row">
-        <div class="flow-box"><div class="label">🔒 Nginx SSL Termination</div><div class="sub">HSTS + cipher suite</div></div>
+        <div class="flow-box"><div class="label">🔒 Nginx SSL Term.</div><div class="sub">HSTS + OCSP</div></div>
         <div class="arrow">➡️</div>
-        <div class="flow-box"><div class="label">📁 Static Frontend</div><div class="sub">/var/www/app</div></div>
+        <div class="flow-box"><div class="label">📁 Static Frontend</div><div class="sub">SPA / SSG</div></div>
         <div class="arrow">⬇️</div>
-        <div class="flow-box"><div class="label">🔄 Reverse Proxy</div><div class="sub">/api/* upstream</div></div>
+        <div class="flow-box"><div class="label">🔄 Reverse Proxy</div><div class="sub">/api/* → upstream</div></div>
       </div>
-      <div class="vertical-flow">⚡ PROXY PASS ⚡</div>
+      <div class="vertical-flow">⚡ PROXY PASS (HTTP/1.1 keepalive) ⚡</div>
       <div class="flow-row">
-        <div class="flow-box"><div class="label">🐳 Docker Network</div><div class="sub">bridge: app-net</div></div>
+        <div class="flow-box"><div class="label">🐳 Docker Network</div><div class="sub">user-defined bridge</div></div>
         <div class="arrow">➡️</div>
-        <div class="flow-box"><div class="label">📦 Backend API</div><div class="sub">Node/Python :3000</div></div>
+        <div class="flow-box"><div class="label">📦 Backend API</div><div class="sub">Node/Python/Go</div></div>
         <div class="arrow">➡️</div>
-        <div class="flow-box"><div class="label">🗄️ PostgreSQL/Redis</div><div class="sub">persistent volume</div></div>
+        <div class="flow-box"><div class="label">🗄️ PostgreSQL/Redis</div><div class="sub">persistent volumes</div></div>
       </div>
-      <div class="vertical-flow" style="animation-duration: 1s;">🔄 RESPONSE CHAIN 🔄</div>
     </div>
-
     <div class="info-grid">
-      <div class="info-card"><div class="ic-title" style="color:#60a5fa">🔥 End-to-end encryption</div><ul><li>GoDaddy SSL (DV/Wildcard)</li><li>TLS 1.2 / 1.3 only</li><li>HSTS preload ready</li></ul></div>
-      <div class="info-card"><div class="ic-title" style="color:#f59e0b">🚀 Performance</div><ul><li>Gzip + Brotli</li><li>HTTP/2, keepalive</li><li>Static asset cache (1y)</li></ul></div>
-      <div class="info-card"><div class="ic-title" style="color:#22d3ee">🛡️ Security Layers</div><ul><li>Rate limiting (30r/s)</li><li>X-Forwarded-* headers</li><li>Docker non-root user</li></ul></div>
+      <div class="info-card"><strong>🔥 End-to-end encryption</strong><br>GoDaddy SSL (DV/Wildcard/OV). TLS 1.2/1.3 only, HSTS preload, Perfect Forward Secrecy.</div>
+      <div class="info-card"><strong>🚀 Performance</strong><br>Gzip + Brotli, HTTP/2 push, static asset caching (1y), proxy buffering, upstream keepalive.</div>
+      <div class="info-card"><strong>🛡️ Security Layers</strong><br>Rate limiting (30r/s), security headers (CSP, X-Frame), non-root containers, IP whitelisting.</div>
     </div>
+    <p><strong>🌐 Detailed data flow:</strong> User → GoDaddy DNS resolves to server IP → Nginx terminates SSL, verifies certificate → serves static files or proxies /API/* to Docker container (127.0.0.1:3000) → backend processes, queries DB, returns JSON → Nginx forwards response through encrypted tunnel. All internal communication stays inside localhost, no exposure to internet.</p>
   </div>
 
-  <!-- remaining sections (quick integration, same content but enhanced hover) -->
+  <!-- GODADDY DNS - full description -->
   <div id="godaddy" class="section">
-    <h2>1️⃣ GoDaddy Domain & DNS</h2>
-    <div class="alert info" style="background:#0f172a; border-left:4px solid #3b82f6;">📌 A record must point to static server IP + firewall open 80/443</div>
-    <div class="code-block"><div class="code-header"><span>DNS Records (example)</span></div><pre><span style="color:#fbbf24">A</span>     @        203.0.113.10   600
-<span style="color:#fbbf24">A</span>     www      203.0.113.10   600
-<span style="color:#22d3ee">CNAME</span> api      @              600</pre></div>
-    <div class="output"><div class="out-hdr">✔ Verify propagation</div>dig yourdomain.com +short → 203.0.113.10</div>
+    <h2>1️⃣ GoDaddy DNS & Domain Hardening</h2>
+    <div class="alert info">📌 A record must point to static server IP. Use low TTL (600s) before migrations, increase to 3600s in stable state.</div>
+    <div class="code-block"><pre><span style="color:#fbbf24">A</span>     @        203.0.113.10   600
+<span style="color:#fbbf24">AAAA</span>  @        2001:db8::1     600
+<span style="color:#22d3ee">CNAME</span> www     @              600
+<span style="color:#22d3ee">TXT</span>   @        "v=spf1 include:spf.mandrillapp.com ?all"</pre></div>
+    <p><strong>🔧 Advanced DNS tips:</strong> Use DNSSEC to prevent spoofing, enable domain lock, set up secondary NS records. Verify propagation globally with <code>dig +trace</code> or <code>dnschecker.org</code>. For subdomains like api.yourdomain.com, create separate A record or CNAME.</p>
+    <div class="output">✔️ Verification: <code>dig yourdomain.com +short</code> → 203.0.113.10</div>
   </div>
 
+  <!-- SSL CERT - advanced -->
   <div id="ssl" class="section">
-    <h2>2️⃣ GoDaddy SSL Installation</h2>
-    <div class="code-block"><pre><span style="color:#86efac"># Generate CSR</span>
-sudo openssl req -new -newkey rsa:2048 -nodes -keyout domain.key -out domain.csr</pre></div>
-    <div class="info-card" style="margin-top:1rem;"><strong>📜 Combined certificate order:</strong> yourdomain.crt + gd_bundle.crt → /etc/ssl/godaddy/fullchain.pem</div>
-    <div class="output"><span>✅ openssl verify -CAfile bundle.crt fullchain.pem → OK</span></div>
+    <h2>2️⃣ GoDaddy SSL: CSR, Chain & Installation</h2>
+    <div class="step"><div class="step-num">1</div><div><strong>Generate private key & CSR (RSA 2048/4096 or ECC)</strong><pre>openssl req -new -newkey rsa:4096 -nodes -keyout domain.key -out domain.csr -subj "/CN=yourdomain.com"</pre></div></div>
+    <div class="step"><div class="step-num">2</div><div><strong>Submit CSR to GoDaddy → validate domain (DNS TXT / email) → download .crt + gd_bundle.crt</strong></div></div>
+    <div class="step"><div class="step-num">3</div><div><strong>Combine certificate chain (important order!)</strong><pre>cat yourdomain.crt gd_bundle.crt > /etc/ssl/godaddy/fullchain.pem</pre></div></div>
+    <div class="alert warning">⚠️ Missing intermediate bundle causes “NET::ERR_CERT_AUTHORITY_INVALID” on Android/iOS.</div>
+    <div class="output">🔍 Verify: <code>openssl verify -CAfile gd_bundle.crt fullchain.pem</code> → OK</div>
   </div>
 
+  <!-- NGINX FRONTEND - full config & security -->
   <div id="nginx-frontend" class="section">
-    <h2>⚙️ Nginx Frontend & SSL</h2>
-    <div class="code-block"><div class="code-header"><span>/etc/nginx/sites-available/app</span></div><pre><span style="color:#fcd34d">server</span> {
+    <h2>⚙️ Nginx Frontend: SSL, Security Headers & Performance</h2>
+    <div class="code-block"><pre><span style="color:#fcd34d">server</span> {
     listen 80; server_name domain.com;
-    return 301 https://$host$request_uri;
+    return 301 https://$server_name$request_uri;
 }
 <span style="color:#fcd34d">server</span> {
     listen 443 ssl http2;
-    ssl_certificate /etc/ssl/godaddy/fullchain.crt;
+    ssl_certificate /etc/ssl/godaddy/fullchain.pem;
     ssl_certificate_key /etc/ssl/godaddy/domain.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;
+    ssl_prefer_server_ciphers off;
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload";
+    add_header X-Frame-Options "SAMEORIGIN";
     root /var/www/app;
-    location / { try_files $uri /index.html; }
+    location / { try_files $uri $uri/ /index.html; }
+    location ~* \.(js|css|png|jpg|svg|woff2)$ { expires 1y; add_header Cache-Control "public, immutable"; }
 }</pre></div>
+    <p><strong>🔐 Security hardening:</strong> HSTS preload, disable TLS 1.0/1.1, enable OCSP stapling, hide Nginx version (<code>server_tokens off</code>), set <code>client_max_body_size 10m</code> to limit uploads.</p>
   </div>
 
+  <!-- REVERSE PROXY advanced -->
   <div id="nginx-proxy" class="section">
-    <h2>🔄 Advanced Reverse Proxy</h2>
+    <h2>🔄 Production Reverse Proxy: Upstream Keepalive & Headers</h2>
     <div class="code-block"><pre><span style="color:#c084fc">upstream backend_api</span> {
-    server 127.0.0.1:3000 keepalive 32;
+    server 127.0.0.1:3000;
+    keepalive 64;
 }
 location /api/ {
     proxy_pass http://backend_api;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     proxy_set_header X-Forwarded-Proto $scheme;
-    proxy_http_version 1.1;
+    proxy_buffering on;
+    proxy_buffer_size 128k;
+    proxy_buffers 4 256k;
+    proxy_read_timeout 90s;
 }</pre></div>
+    <p><strong>🧠 Explanation:</strong> <code>keepalive 64</code> reuses backend connections → reduces latency. Forwarded headers allow backend to see real client IP and protocol. Buffers protect against slow clients. Timeout prevents hanging requests.</p>
+    <div class="alert info">💡 For WebSockets, add <code>Upgrade</code> headers and set <code>proxy_read_timeout 3600s</code>.</div>
   </div>
 
+  <!-- DOCKER BACKEND - full stack + compose -->
   <div id="docker" class="section">
-    <h2>🐳 Dockerized Backend</h2>
+    <h2>🐳 Dockerized Backend: Multi-container Production Stack</h2>
     <div class="code-block"><pre><span style="color:#86efac">version: '3.9'</span>
 services:
   api:
-    build: .
-    ports:
-      - "127.0.0.1:3000:3000"
-    restart: unless-stopped
-    environment:
-      - NODE_ENV=production</pre></div>
-    <div class="alert warning">⚠️ Bind to 127.0.0.1: avoid exposing container directly to internet</div>
+    build: ./backend
+    ports: ["127.0.0.1:3000:3000"]
+    environment: NODE_ENV=production
+    depends_on: [postgres, redis]
+    healthcheck: {test: ["CMD","curl","-f","http://localhost:3000/health"]}
+  postgres:
+    image: postgres:16-alpine
+    volumes: [pgdata:/var/lib/postgresql/data]
+    environment: POSTGRES_PASSWORD_FILE=/run/secrets/db_password
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+volumes: {pgdata:}</pre></div>
+    <p><strong>🔒 Security best practices:</strong> Never run as root (<code>USER appuser</code>), use secrets for passwords, bind ports only to 127.0.0.1, enable Docker’s user namespace remapping, set memory limits (<code>deploy: resources: limits: memory: 512M</code>).</p>
+    <div class="output">🐳 <code>docker compose up -d</code> → all containers start, Nginx proxies to healthy API.</div>
   </div>
 
+  <!-- SSL RENEWAL - automated monitoring -->
   <div id="ssl-renew" class="section">
-    <h2>🔄 SSL Renewal (GoDaddy)</h2>
-    <div class="steps"><div class="step"><div class="step-num">1</div><div>Generate new CSR or reuse key → submit to GoDaddy → download new cert bundle</div></div>
-    <div class="step"><div class="step-num">2</div><div>Combine CRT + bundle → sudo nginx -t → sudo systemctl reload nginx</div></div></div>
-    <div class="output">crontab: 0 9 * * * /opt/check_ssl.sh</div>
+    <h2>🔄 Zero-downtime SSL Renewal & Automation</h2>
+    <div class="step"><div class="step-num">1</div><div>Monitor expiry: <code>openssl x509 -enddate -noout -in fullchain.pem</code></div></div>
+    <div class="step"><div class="step-num">2</div><div>Renew via GoDaddy portal (re-key) → upload new cert & bundle → replace fullchain.pem</div></div>
+    <div class="step"><div class="step-num">3</div><div>Reload Nginx: <code>sudo nginx -t && sudo systemctl reload nginx</code> (zero downtime)</div></div>
+    <div class="code-block"><pre><span style="color:#86efac">#!/bin/bash</span>
+EXPIRY=$(openssl x509 -in /etc/ssl/godaddy/fullchain.pem -noout -enddate | cut -d= -f2)
+DAYS_LEFT=$(( ($(date -d "$EXPIRY" +%s) - $(date +%s)) / 86400 ))
+if [ $DAYS_LEFT -lt 30 ]; then echo "⚠️ SSL expires in $DAYS_LEFT days" | mail -s "Renew SSL" admin@example.com; fi</pre></div>
   </div>
 
+  <!-- KEY PARAMETERS expanded table -->
   <div id="params" class="section">
-    <h2>📊 Critical Performance Parameters</h2>
+    <h2>📊 Critical Performance & Tuning Parameters</h2>
     <table>
-      <tr><th>Nginx param</th><th>Value</th><th>Impact</th></tr>
-      <tr><td>worker_processes</td><td>auto</td><td>CPU core usage</td></tr>
-      <tr><td>keepalive_requests</td><td>100</td><td>persistent connections</td></tr>
-      <tr><td>proxy_read_timeout</td><td>60s</td><td>backend resilience</td></tr>
+      <tr><th>Parameter</th><th>Recommended value</th><th>Impact</th></tr>
+      <tr><td>worker_processes</td><td>auto</td><td>CPU core utilization</td></tr>
+      <tr><td>worker_connections</td><td>4096</td><td>concurrent connections per worker</td></tr>
+      <tr><td>keepalive_requests</td><td>1000</td><td>HTTP keepalive efficiency</td></tr>
+      <tr><td>proxy_read_timeout</td><td>90s</td><td>backend response tolerance</td></tr>
+      <tr><td>client_max_body_size</td><td>50m</td><td>file upload limit</td></tr>
+      <tr><td>gzip_comp_level</td><td>6</td><td>compression vs CPU</td></tr>
+      <tr><td>ssl_session_cache</td><td>shared:SSL:50m</td><td>TLS session resumption</td></tr>
+      <tr><td>limit_req_zone</td><td>30r/s</td><td>DDoS protection</td></tr>
     </table>
+    <p>🔧 Docker / kernel: <code>net.core.somaxconn=1024</code>, <code>vm.max_map_count=262144</code> for Elasticsearch, <code>ulimit -n 65535</code> for high concurrency.</p>
   </div>
 
+  <!-- TROUBLESHOOT - comprehensive -->
   <div id="troubleshoot" class="section">
-    <h2>🛡️ Production Diagnostics</h2>
-    <div class="code-block"><pre><span style="color:#86efac"># Check 502 errors</span>
-docker ps &amp;&amp; curl -I http://127.0.0.1:3000/health
-sudo tail -20 /var/log/nginx/error.log</pre></div>
-    <div class="alert success">✔️ SSL Labs grade A+ checklist: HSTS, TLSv1.3, secure ciphers</div>
+    <h2>🛡️ Production Troubleshooting & Diagnostics</h2>
+    <div class="alert warning">🔴 502 Bad Gateway → Check if backend container is up: <code>docker ps | grep api</code> & <code>curl localhost:3000/health</code>. Also verify nginx upstream block points to correct port.</div>
+    <div class="alert info">🔐 SSL certificate errors → Ensure fullchain contains intermediates, key permissions 600, and certificate chain order matches.</div>
+    <div class="output">📋 Full health check script:
+      <pre>dig yourdomain.com +short
+curl -I https://yourdomain.com
+docker compose ps
+sudo nginx -t
+openssl s_client -connect yourdomain.com:443 -servername yourdomain.com</pre>
+    </div>
+    <p><strong>⚡ Latency spikes:</strong> Check nginx access log <code>$request_time</code> and <code>$upstream_response_time</code>. Use <code>docker stats</code> to see container CPU/memory. Increase <code>proxy_buffer_size</code> if large responses are truncated.</p>
+    <div class="alert success">✅ Final checklist: DNS resolved, firewall open, SSL valid, Nginx reloaded, Docker healthy, rate limiting active, logs rotated.</div>
   </div>
-
 </div>
 
 <script>
@@ -469,130 +508,22 @@ sudo tail -20 /var/log/nginx/error.log</pre></div>
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     document.getElementById(id).classList.add('active');
-    // find clicked tab and set active class
-    const btns = document.querySelectorAll('.tab');
-    for(let btn of btns) {
-      if(btn.innerText.includes(id.toUpperCase()) || 
-         (id === 'godaddy' && btn.innerText.includes('GoDaddy')) ||
-         (id === 'ssl' && btn.innerText.includes('SSL')) ||
-         (id === 'nginx-frontend' && btn.innerText.includes('Nginx Frontend')) ||
-         (id === 'nginx-proxy' && btn.innerText.includes('Reverse')) ||
-         (id === 'docker' && btn.innerText.includes('Docker')) ||
-         (id === 'ssl-renew' && btn.innerText.includes('Renewal')) ||
-         (id === 'params' && btn.innerText.includes('Parameters')) ||
-         (id === 'troubleshoot' && btn.innerText.includes('Troubleshoot')) ||
-         (id === 'overview' && btn.innerText.includes('Overview'))) {
-        btn.classList.add('active');
-      }
-    }
-    // fallback exact matching
-    const mapping = {
-      'overview':'Overview', 'godaddy':'GoDaddy', 'ssl':'SSL', 'nginx-frontend':'Nginx Frontend',
-      'nginx-proxy':'Reverse Proxy','docker':'Docker Backend','ssl-renew':'SSL Renewal','params':'Key Parameters','troubleshoot':'Troubleshoot'
-    };
-    document.querySelectorAll('.tab').forEach(btn => {
-      if(btn.innerText.includes(mapping[id]) || (id === 'nginx-frontend' && btn.innerText.includes('Frontend')) || (id === 'nginx-proxy' && btn.innerText.includes('Proxy'))) {
-        btn.classList.add('active');
-      } else if(id === 'params' && btn.innerText.includes('Parameters')) btn.classList.add('active');
-      else if(id === 'troubleshoot' && btn.innerText.includes('Troubleshoot')) btn.classList.add('active');
-    });
+    const activeTab = Array.from(document.querySelectorAll('.tab')).find(tab => 
+      tab.innerText.toLowerCase().includes(id.replace('-',' ').toLowerCase()) ||
+      (id === 'godaddy' && tab.innerText.includes('GoDaddy')) ||
+      (id === 'nginx-frontend' && tab.innerText.includes('Frontend')) ||
+      (id === 'nginx-proxy' && tab.innerText.includes('Proxy')) ||
+      (id === 'ssl-renew' && tab.innerText.includes('Renewal'))
+    );
+    if(activeTab) activeTab.classList.add('active');
   }
-  // additional micro interaction: animate flow arrows extra
+
   setInterval(() => {
-    const arrows = document.querySelectorAll('.arrow');
-    arrows.forEach(arrow => {
+    document.querySelectorAll('.arrow').forEach(arrow => {
       arrow.style.animation = 'none';
-      setTimeout(() => { arrow.style.animation = 'gentlePulse 1.8s infinite'; }, 10);
+      setTimeout(() => arrow.style.animation = 'gentlePulse 1.8s infinite', 10);
     });
   }, 4000);
 </script>
-
-<style>
-  /* additional advanced hover & micro animations */
-  .flow-box, .info-card, .code-block, .step, .output {
-    transition: all 0.25s cubic-bezier(0.2, 0.9, 0.6, 1.1);
-  }
-  .flow-box:hover .label {
-    text-shadow: 0 0 6px #3b82f6;
-  }
-  .step-num {
-    transition: 0.2s;
-  }
-  .step:hover .step-num {
-    transform: scale(1.1);
-    background: #3b82f6;
-    color: white;
-  }
-  .tab.active::before {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 20%;
-    width: 60%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #3b82f6, #22d3ee, transparent);
-    border-radius: 4px;
-  }
-  .tab {
-    position: relative;
-    overflow: hidden;
-  }
-  .tab::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(59,130,246,0.2), transparent);
-    transition: left 0.5s;
-  }
-  .tab:hover::after {
-    left: 100%;
-  }
-  .arch {
-    background: radial-gradient(ellipse at 30% 40%, rgba(16, 25, 45, 0.8), rgba(5, 8, 18, 0.9));
-  }
-  .vertical-flow {
-    font-weight: 600;
-    background: linear-gradient(120deg, #1e293b, #0f172a);
-    display: inline-block;
-    width: 100%;
-    text-align: center;
-    padding: 0.1rem;
-    border-radius: 60px;
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-  }
-  h2 {
-    background: linear-gradient(95deg, #e2e8f0, #94a3f8);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    display: inline-block;
-    margin-bottom: 1rem;
-    border-bottom: 1px dashed #3b82f6;
-    padding-bottom: 0.3rem;
-  }
-  .alert, .output, .code-block {
-    animation: fadeIn 0.3s;
-  }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px);}
-    to { opacity: 1; transform: translateY(0);}
-  }
-  .info-card .ic-title {
-    font-weight: 700;
-    font-size: 1rem;
-  }
-  .flow-box.blue, .flow-box.green, .flow-box.amber, .flow-box.purple, .flow-box.teal, .flow-box.red {
-    background: radial-gradient(118% 150% at 12% 20%, #1a2338, #0b0f1a);
-  }
-  /* tooltip style */
-  .flow-box {
-    cursor: pointer;
-  }
-</style>
-
 </body>
 </html>
